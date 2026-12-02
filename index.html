@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>TaskFlow</title>
+</head>
+<body>
+    <header><h1>TaskFlow</h1></header>
+    <main>
+        <form id="formulario">
+            <div class="text_tarea">
+                <label for="tarea">Ingresa la tarea</label>
+                <input type="text" id="tarea" maxlength="80" placeholder="que tarea quieres hacer" required>
+            </div>
+            <div class="select_prioridad">
+                <label for="prioridad">Selecciona tu prioridad</label>
+                <select id="prioridad">
+                    <option value="Alta">Alta</option>
+                    <option value="Media" selected>Media</option>
+                    <option value="Baja">Baja</option>
+                </select>
+            </div>
+            <input type="submit" title="enviar">
+        </form>
+        <nav class="filtrar" aria-label="filtrar_todas">
+            <button type="button" aria-pressed="true" data-filter="todas">Todas</button>
+            <button type="button" aria-pressed="false" data-filter="pendientes">Pendientes</button>
+            <button type="button" aria-pressed="false" data-filter="completadas">Completadas</button>
+        </nav>
+    </main>
+
+</body>
+</html>
