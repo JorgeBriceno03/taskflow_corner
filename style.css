@@ -1,3 +1,5 @@
+
+
 body{
     background-color: #222;
     font-family: sans-serif;
@@ -15,12 +17,9 @@ body{
 main{
     flex: 65;
     min-width: 0;
-    
-
 }
 
 aside{
-
     flex: 35;
     min-width: 0;
     border-bottom:rgb(255, 255, 255) solid;
@@ -29,7 +28,6 @@ aside{
     border-radius: 10px;
     box-sizing: border-box;
     padding-bottom: 20px;
-
 }
 
 aside h2{
@@ -43,8 +41,6 @@ aside h2{
     padding-left: 10px;
     padding-bottom: 12px;
 }
-
-
 
 h1{
     color: azure;
@@ -76,8 +72,6 @@ h1{
     background-color: #222;
     color: white;
     text-align: center;
-    
-
 }
 
 .text_tarea{
@@ -107,7 +101,6 @@ h1{
     border-radius: 10px;
     box-sizing: border-box;
     padding-bottom: 20px;
-
 }
 
 .mis_tareas li{
@@ -153,21 +146,15 @@ h1{
     justify-content: center;
     gap: 10px;
     margin: 10px;
-
     width: 45px;
     height: 45px;
-
     border: none;
     border-radius: 25px;
-
     background-color: white;
     color: #222;
-
     cursor: pointer;
-
     overflow: hidden;
     white-space: nowrap;
-
     transition: width 0.3s ease;
 }
 
@@ -180,10 +167,9 @@ h1{
 .texto {
     opacity: 0;
     width: 0;
-
     transition:
-        opacity 0.2s ease,
-        width 0.3s ease;
+    opacity 0.2s ease,
+    width 0.3s ease;
 }
 
 .boton-expandible:hover {
@@ -195,31 +181,28 @@ h1{
     width: auto;
 }
 
-.select-expandible {
-    width: 120px;
-    height: 42px;
 
-    padding: 0 15px;
 
-    border: 1px solid #444;
-    border-radius: 25px;
-
-    background-color: #222;
-    color: white;
-
-    cursor: pointer;
-    outline: none;
-
-    transition:
-        width 0.3s ease,
-        background-color 0.3s ease,
-        border-color 0.3s ease;
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+    aside main{
+        flex: none;
+        width: 100%;
+    }
+    .boton-expandible {
+        width: 170px;
+    }
+    .texto {
+        opacity: 1;
+        width: auto;
+    }
+    .filtrar button:last-child{
+    margin-left: 10px;
 }
 
-.select-expandible:hover {
-    width: 180px;
-    background-color: #303030;
-    border-color: #777;
 }
 
 
