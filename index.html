@@ -4,15 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+
     <title>TaskFlow</title>
 </head>
 <body>
     <header><h1>TaskFlow</h1></header>
-    <main>
+
+    <div class="layout">
+        <main>
+
+
         <form id="formulario">
             <div class="text_tarea">
                 <label for="tarea">Ingresa la tarea</label>
-                <input type="text" id="tarea" maxlength="80" placeholder="que tarea quieres hacer" required>
+                <input type="text" id="tarea" minlength="3" maxlength="80" placeholder="que tarea quieres hacer" required>
             </div>
             <div class="select_prioridad">
                 <label for="prioridad">Selecciona tu prioridad</label>
@@ -22,14 +27,45 @@
                     <option value="Baja">Baja</option>
                 </select>
             </div>
-            <input type="submit" title="enviar">
+
+
+            <button class="boton-expandible" type="submit">
+                <span class="icono">+</span>
+                <span class="texto">Añadir tarea</span>
+            </button>
+
+
         </form>
-        <nav class="filtrar" aria-label="filtrar_todas">
-            <button type="button" aria-pressed="true" data-filter="todas">Todas</button>
-            <button type="button" aria-pressed="false" data-filter="pendientes">Pendientes</button>
-            <button type="button" aria-pressed="false" data-filter="completadas">Completadas</button>
-        </nav>
-    </main>
+        
+        <div class="mis_tareas">
+
+            <h2 >Mis tareas</h2>
+
+
+            <nav class="filtrar" aria-label="filtrar_tareas">
+                <button type="button" aria-pressed="true" data-filter="todas">Todas</button>
+                <button type="button" aria-pressed="false" data-filter="pendientes">Pendientes</button>
+                <button type="button" aria-pressed="false" data-filter="completadas">Completadas</button>
+            </nav>
+
+        
+            <ul id="lista"></ul>
+            <p id="msg_vacio">Todavia no tienes ninguna tarea</p>
+
+        </div>
+        
+
+        </main>
+
+        <aside aria-label="progreso">
+            <h2>Progreso</h2>
+            <div class="estadistica"><span>Total</span><strong id="num_total">0</strong></div>
+            <div class="estadistica"><span>Pendiente</span><strong id="num_pendiente">0</strong></div>
+            <div class="estadistica"><span>Completada</span><strong id="num_completada">0</strong></div>
+        </aside>
+
+    </div>
+    
 
 </body>
 </html>
