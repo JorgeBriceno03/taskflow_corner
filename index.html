@@ -19,21 +19,11 @@
                 <label for="tarea">Ingresa la tarea</label>
                 <input type="text" id="tarea" minlength="3" maxlength="80" placeholder="que tarea quieres hacer" required>
             </div>
-            <div class="select_prioridad">
-                <label for="prioridad">Selecciona tu prioridad</label>
-                <select id="prioridad">
-                    <option value="Alta">Alta</option>
-                    <option value="Media" selected>Media</option>
-                    <option value="Baja">Baja</option>
-                </select>
-            </div>
-
-
-            <button class="boton-expandible" type="submit">
+        
+            <button class="boton_expandible" type="submit">
                 <span class="icono">+</span>
                 <span class="texto">Añadir tarea</span>
             </button>
-
 
         </form>
         
@@ -41,19 +31,16 @@
 
             <h2 >Mis tareas</h2>
 
-
             <nav class="filtrar" aria-label="filtrar_tareas">
                 <button type="button" aria-pressed="true" data-filter="todas">Todas</button>
                 <button type="button" aria-pressed="false" data-filter="pendientes">Pendientes</button>
                 <button type="button" aria-pressed="false" data-filter="completadas">Completadas</button>
             </nav>
 
-        
             <ul id="lista"></ul>
             <p id="msg_vacio">Todavia no tienes ninguna tarea</p>
 
         </div>
-        
 
         </main>
 
@@ -66,6 +53,7 @@
 
     </div>
     
+    <script src="main.js"></script>
 
 </body>
 </html>
