@@ -1,59 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-
+    <link rel="stylesheet" href="./output.css">
     <title>TaskFlow</title>
 </head>
-<body>
-    <header><h1>TaskFlow</h1></header>
+<body class="m-2 bg-[#222] font-sans text-white">
+    <header>
+        <h1 class="my-[0.67em] pb-2.5 text-center text-[32px] font-bold text-[#f0ffff]">TaskFlow</h1>
+    </header>
 
-    <div class="layout">
-        <main>
+    <div class="layout m-2.5 flex flex-col-reverse items-stretch gap-5 md:flex-row md:items-start">
+        <main class="min-w-0 md:flex-[65]">
+            <form id="formulario" class="mb-2.5 flow-root rounded-[10px] border-t-[3px] border-r-[3px] border-b-[3px] border-[#f9f9f9] shadow-[0_0_40px_0_#0008]">
+                <div class="text_tarea mx-auto flex flex-col gap-2 p-2.5 text-[17px] sm:flex-row sm:items-center">
+                    <label for="tarea">Ingresa la tarea</label>
+                    <input type="text" id="tarea" minlength="3" maxlength="80" placeholder="que tarea quieres hacer" required
+                        class="w-full rounded-[7px] border-2 border-white bg-transparent p-2.5 text-white sm:ml-2.5 sm:w-1/2">
+                </div>
+                <button class="boton_expandible group m-2.5 flex h-[45px] w-[170px] cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-[25px] bg-white text-[#222] whitespace-nowrap transition-[width] duration-300 ease-in-out md:w-[45px] md:gap-0 md:hover:w-[170px] md:hover:gap-2.5 md:focus-visible:w-[170px] md:focus-visible:gap-2.5" type="submit" aria-label="Añadir tarea">
+                    <span class="icono shrink-0 text-2xl">+</span>
+                    <span class="texto w-auto opacity-100 transition-opacity duration-200 md:w-0 md:opacity-0 md:group-hover:w-auto md:group-hover:opacity-100 md:group-focus-visible:w-auto md:group-focus-visible:opacity-100">Añadir tarea</span>
+                </button>
+            </form>
 
-
-        <form id="formulario">
-            <div class="text_tarea">
-                <label for="tarea">Ingresa la tarea</label>
-                <input type="text" id="tarea" minlength="3" maxlength="80" placeholder="que tarea quieres hacer" required>
+            <div class="mis_tareas flow-root w-full rounded-[10px] border-r-[3px] border-b-[3px] border-[#f9f9f9] pb-5 [&_button]:cursor-pointer [&_button]:rounded-[25px] [&_button]:border [&_button]:border-[#fcfcfc] [&_button]:bg-[#222] [&_button]:text-center [&_button]:text-white [&_button:active]:border-[#222] [&_button:active]:bg-white [&_button:active]:text-[#222]">
+                <h2 class="my-[0.83em] ml-2.5 text-2xl font-bold">Mis tareas</h2>
+                <nav class="filtrar mx-2.5 mb-[30px] flex flex-wrap gap-2 [&>button]:min-h-9 [&>button]:px-3 [&>button]:py-1 [&>button]:text-sm [&>button]:md:w-[15vh]" aria-label="filtrar_tareas">
+                    <button type="button" aria-pressed="true" data-filter="todas">Todas</button>
+                    <button type="button" aria-pressed="false" data-filter="pendientes">Pendientes</button>
+                    <button type="button" aria-pressed="false" data-filter="completadas">Completadas</button>
+                </nav>
+                <!-- Los li y botones se crean desde main.js. Sus estilos se aplican desde el ul. -->
+                <ul id="lista" class="my-4 px-2.5 md:pl-10 [&_li]:mb-[18px] [&_li]:flex [&_li]:list-none [&_li]:flex-wrap [&_li]:items-center [&_li]:gap-2.5 [&_li]:rounded-bl-[10px] [&_li]:border-b-2 [&_li]:border-white [&_li]:pb-2.5 [&_li]:text-center [&_li]:text-xl [&_li]:[overflow-wrap:anywhere] [&_li]:md:flex-nowrap [&_li_button]:min-h-11 [&_li_button]:text-sm [&_.eliminar]:w-auto [&_.eliminar]:shrink-0 [&_.eliminar]:whitespace-nowrap [&_.eliminar]:px-[15px] [&_.eliminar]:py-2.5 [&_.completar]:ml-auto [&_.completar]:w-auto [&_.completar]:shrink-0 [&_.completar]:whitespace-nowrap [&_.completar]:px-[15px] [&_.completar]:py-2.5"></ul>
+                <p id="msg_vacio" class="my-4">Todavia no tienes ninguna tarea</p>
             </div>
-        
-            <button class="boton_expandible" type="submit">
-                <span class="icono">+</span>
-                <span class="texto">Añadir tarea</span>
-            </button>
-
-        </form>
-        
-        <div class="mis_tareas">
-
-            <h2 >Mis tareas</h2>
-
-            <nav class="filtrar" aria-label="filtrar_tareas">
-                <button type="button" aria-pressed="true" data-filter="todas">Todas</button>
-                <button type="button" aria-pressed="false" data-filter="pendientes">Pendientes</button>
-                <button type="button" aria-pressed="false" data-filter="completadas">Completadas</button>
-            </nav>
-
-            <ul id="lista"></ul>
-            <p id="msg_vacio">Todavia no tienes ninguna tarea</p>
-
-        </div>
-
         </main>
 
-        <aside aria-label="progreso">
-            <h2>Progreso</h2>
-            <div class="estadistica"><span>Total</span><strong id="num_total">0</strong></div>
-            <div class="estadistica"><span>Pendiente</span><strong id="num_pendiente">0</strong></div>
-            <div class="estadistica"><span>Completada</span><strong id="num_completada">0</strong></div>
+        <aside aria-label="progreso" class="min-w-0 rounded-[10px] border-t-[3px] border-b-[3px] border-l-[3px] border-[#f9f9f9] pb-5 md:flex-[35]">
+            <h2 class="my-[0.83em] text-center text-2xl font-bold">Progreso</h2>
+            <div class="estadistica flex items-center justify-between px-2.5 pb-3"><span>Total</span><strong id="num_total">0</strong></div>
+            <div class="estadistica flex items-center justify-between px-2.5 pb-3"><span>Pendiente</span><strong id="num_pendiente">0</strong></div>
+            <div class="estadistica flex items-center justify-between px-2.5 pb-3"><span>Completada</span><strong id="num_completada">0</strong></div>
         </aside>
-
     </div>
-    
     <script src="main.js"></script>
-
 </body>
 </html>
