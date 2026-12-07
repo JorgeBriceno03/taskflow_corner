@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+body.modo_dia {
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+.modo_dia #formulario,
+.modo_dia .mis_tareas,
+.modo_dia aside,
+.modo_dia #lista li {
+    border-color: #aaa;
+}
+
+.modo_dia #tarea {
+    color: #222;
+    border-color: #aaa;
+}
+
+.modo_dia .mis_tareas button {
+    background-color: white;
+    color: #222;
+    border-color: #aaa;
+}
+
+.modo_dia .boton_expandible {
+    background-color: #222;
+    color: white;
+}
+
+.modo_dia #formulario {
+    box-shadow: none;
+}
