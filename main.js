@@ -6,6 +6,8 @@ const numCompletada = document.getElementById("num_completada");
 const listTarea = document.getElementById("lista");
 const filtro = document.querySelectorAll("[data-filter]");
 const msg = document.getElementById("msg_vacio");
+const cambiarTema = document.getElementById("cambiar_tema");
+
 
 
 const buscarTarea = document.getElementById("buscar_tarea");
@@ -268,7 +270,6 @@ const actualizarProgreso = (total, completadas) => {
 
 };
 
-const cambiarTema = document.getElementById("cambiar_tema");
 
 
 /**
