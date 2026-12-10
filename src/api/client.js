@@ -1,4 +1,4 @@
-const API_URL = "https://taskflow-cornerbackend.vercel.app/";
+const API_URL = "https://taskflow-cornerbackend.vercel.app/api";
 
 export const obtenerTareasAPI = async () => {
 
