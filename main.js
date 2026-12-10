@@ -1,3 +1,10 @@
+import {
+    obtenerTareasAPI,
+    crearTareaAPI,
+    completarTareaAPI,
+    eliminarTareaAPI
+} from "./src/api/client.js";;
+
 const form = document.getElementById("formulario");
 const tarea = document.getElementById("tarea");
 const numTotal = document.getElementById("num_total");
@@ -7,65 +14,142 @@ const listTarea = document.getElementById("lista");
 const filtro = document.querySelectorAll("[data-filter]");
 const msg = document.getElementById("msg_vacio");
 const cambiarTema = document.getElementById("cambiar_tema");
-
-
-
 const buscarTarea = document.getElementById("buscar_tarea");
-let busquedaActual = "";
 const filtroPrioridad = document.getElementById("filtro_prioridad");
-let prioridadActual = "todas";
 const prioridad = document.getElementById("prioridad");
 const barraProgreso = document.getElementById("barra_progreso");
 const porcentaje = document.getElementById("porcentaje");
-const tareasGuardadas = localStorage.getItem("tarea");
-const tareasList = tareasGuardadas !== null ? JSON.parse(tareasGuardadas) : [];
 
+const estadoCarga = document.getElementById("estado_carga");
+const estadoError = document.getElementById("estado_error");
+
+let busquedaActual = "";
+let prioridadActual = "todas";
 let filtroActual = "todas";
 
+let tareasList = [];
+let procesando = false;
 
 
 /**
- * Guarda la lista de tareas en LocalStorage
- * para conservar los datos al recargar la página.
+ * Gestiona el estado de carga de la aplicación.
  */
-const guardarTareas = () => {
+const mostrarCarga = (estado) => {
 
-    const tareasJson = JSON.stringify(tareasList);
+    procesando = estado;
 
-    localStorage.setItem("tarea", tareasJson);
+    estadoCarga.hidden = !estado;
 
 };
 
-form.addEventListener("submit", (evento) => {
+
+/**
+ * Muestra un mensaje de error.
+ */
+const mostrarError = (mensaje) => {
+
+    estadoError.textContent = mensaje;
+    estadoError.hidden = false;
+
+};
+
+
+const ocultarError = () => {
+
+    estadoError.hidden = true;
+
+};
+
+
+/**
+ * Obtiene las tareas desde el backend.
+ */
+const loadTareas = async () => {
+
+    tareasList = await obtenerTareasAPI();
+
+    renderizarTareas();
+
+};
+
+
+/**
+ * Carga inicial de la aplicación.
+ */
+const iniciarAplicacion = async () => {
+
+    mostrarCarga(true);
+    ocultarError();
+
+    try {
+
+        await loadTareas();
+
+    } catch (error) {
+
+        mostrarError(error.message);
+
+    } finally {
+
+        mostrarCarga(false);
+
+    }
+
+};
+
+
+/**
+ * Envía una nueva tarea al backend.
+ */
+form.addEventListener("submit", async (evento) => {
 
     evento.preventDefault();
 
+    if (procesando) {
+        return;
+    }
+
     const valor = tarea.value.trim();
 
+    if (valor === "") {
+        mostrarError("El nombre es obligatorio");
+        return;
+    }
+
     const new_tarea = {
-    id: Date.now(),
-    nombre: valor,
-    completada: false,
-    prioridad: prioridad.value
-};
+        nombre: valor,
+        prioridad: prioridad.value
+    };
 
-    tareasList.push(new_tarea);
+    mostrarCarga(true);
+    ocultarError();
 
-    tarea.value = "";
+    try {
 
-    guardarTareas();
+        await crearTareaAPI(new_tarea);
 
-    loadTareas();
+        tarea.value = "";
+
+        await loadTareas();
+
+    } catch (error) {
+
+        mostrarError(error.message);
+
+    } finally {
+
+        mostrarCarga(false);
+
+    }
 
 });
 
 
 /**
- * Carga y muestra las tareas en el HTML
+ * Muestra las tareas en el HTML
  * según los filtros seleccionados.
- * También actualiza las estadísticas.
  */
-const loadTareas = () => {
+const renderizarTareas = () => {
 
     listTarea.innerHTML = "";
 
@@ -83,36 +167,44 @@ const loadTareas = () => {
 
         const etiquetaPrioridad = document.createElement("span");
 
-        etiquetaPrioridad.textContent = texto.prioridad || "Sin prioridad";
+        etiquetaPrioridad.textContent =
+            texto.prioridad || "Sin prioridad";
 
         etiquetaPrioridad.style.fontSize = "12px";
 
         etiquetaPrioridad.style.color =
-            texto.prioridad === "alta" ? "#ef4444" :
-            texto.prioridad === "media" ? "#eab308" :
+            texto.prioridad?.toLowerCase() === "alta" ? "#ef4444" :
+            texto.prioridad?.toLowerCase() === "media" ? "#eab308" :
             "#22c55e";
 
         const completar = document.createElement("button");
+
         completar.type = "button";
         completar.classList.add("completar");
 
-        completar.textContent = texto.completada ? "Desmarcar" : "Completar";
+        completar.textContent =
+            texto.completada ? "Desmarcar" : "Completar";
 
         if (texto.completada) {
             li.classList.add("tarea_completada");
         }
 
-        completar.addEventListener("click", () => {
-            completarTarea(texto.id);
+        completar.addEventListener("click", async () => {
+
+            await completarTarea(texto.id);
+
         });
 
         const eliminar = document.createElement("button");
+
         eliminar.type = "button";
         eliminar.classList.add("eliminar");
         eliminar.textContent = "X";
 
-        eliminar.addEventListener("click", () => {
-            eliminarTarea(texto.id);
+        eliminar.addEventListener("click", async () => {
+
+            await eliminarTarea(texto.id);
+
         });
 
         li.appendChild(span);
@@ -130,51 +222,70 @@ const loadTareas = () => {
 
 };
 
-const completarTarea = (id) => {
 
-    for (let i = 0; i < tareasList.length; i++) {
+/**
+ * Modifica el estado de una tarea en el backend.
+ */
+const completarTarea = async (id) => {
 
-        if (tareasList[i].id === id) {
+    if (procesando) {
+        return;
+    }
 
-            tareasList[i].completada = !tareasList[i].completada;
+    mostrarCarga(true);
+    ocultarError();
 
-            break;
+    try {
 
-        }
+        await completarTareaAPI(id);
+
+        await loadTareas();
+
+    } catch (error) {
+
+        mostrarError(error.message);
+
+    } finally {
+
+        mostrarCarga(false);
 
     }
 
-    guardarTareas();
-
-    loadTareas();
-
 };
 
+
 /**
- * Elimina una tarea mediante su identificador
- * y actualiza LocalStorage.
+ * Elimina una tarea del backend.
  *
  * @param {number} id - Identificador de la tarea.
  */
-const eliminarTarea = (id) => {
+const eliminarTarea = async (id) => {
 
-    for (let i = 0; i < tareasList.length; i++) {
+    if (procesando) {
+        return;
+    }
 
-        if (tareasList[i].id === id) {
+    mostrarCarga(true);
+    ocultarError();
 
-            tareasList.splice(i, 1);
+    try {
 
-            break;
+        await eliminarTareaAPI(id);
 
-        }
+        await loadTareas();
+
+    } catch (error) {
+
+        mostrarError(error.message);
+
+    } finally {
+
+        mostrarCarga(false);
 
     }
 
-    guardarTareas();
-
-    loadTareas();
-
 };
+
 
 /**
  * Filtra las tareas según su estado, prioridad
@@ -195,7 +306,7 @@ const filtrarTareas = () => {
         }
 
         if (prioridadActual !== "todas" &&
-            texto.prioridad !== prioridadActual) {
+            texto.prioridad?.toLowerCase() !== prioridadActual.toLowerCase()) {
             continue;
         }
 
@@ -217,6 +328,7 @@ const filtrarTareas = () => {
 
 };
 
+
 for (let i = 0; i < filtro.length; i++) {
 
     const boton = filtro[i];
@@ -225,15 +337,15 @@ for (let i = 0; i < filtro.length; i++) {
 
         filtroActual = boton.dataset.filter;
 
-        loadTareas();
+        renderizarTareas();
 
     });
 
 }
 
+
 /**
- * Calcula y actualiza el número total de tareas,
- * tareas pendientes y tareas completadas.
+ * Calcula y actualiza las estadísticas.
  */
 const actualizarEstadisticas = () => {
 
@@ -258,6 +370,7 @@ const actualizarEstadisticas = () => {
 
 };
 
+
 const actualizarProgreso = (total, completadas) => {
 
     const progreso = total === 0
@@ -271,10 +384,8 @@ const actualizarProgreso = (total, completadas) => {
 };
 
 
-
 /**
- * Cambia el tema visual de la aplicación
- * entre modo día y modo noche.
+ * Cambia el tema visual de la aplicación.
  */
 const actualizarTema = () => {
 
@@ -284,15 +395,11 @@ const actualizarTema = () => {
         ? "🌙 Modo noche"
         : "☀️ Modo día";
 
-    localStorage.setItem("tema", modoDia ? "dia" : "noche");
-
 };
 
-if (localStorage.getItem("tema") === "dia") {
-    document.body.classList.add("modo_dia");
-}
 
 actualizarTema();
+
 
 cambiarTema.addEventListener("click", () => {
 
@@ -302,20 +409,23 @@ cambiarTema.addEventListener("click", () => {
 
 });
 
+
 filtroPrioridad.addEventListener("change", () => {
 
     prioridadActual = filtroPrioridad.value;
 
-    loadTareas();
+    renderizarTareas();
 
 });
+
 
 buscarTarea.addEventListener("input", () => {
 
     busquedaActual = buscarTarea.value.trim().toLowerCase();
 
-    loadTareas();
+    renderizarTareas();
 
 });
 
-loadTareas();
+
+iniciarAplicacion();

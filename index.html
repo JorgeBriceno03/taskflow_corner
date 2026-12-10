@@ -66,8 +66,19 @@
                         aria-label="Buscar tareas"
                         class="m-2.5 rounded-lg border p-2.5 bg-transparent"
                     >
+                        <p id="estado_carga"
+                        role="status"
+                        class="my-4 text-center text-gray-400"
+                        hidden>
+                            Procesando petición...
+                        </p>
 
-                <!-- Los li y botones se crean desde main.js. Sus estilos se aplican desde el ul. -->
+                        <p id="estado_error"
+                        role="alert"
+                        class="my-4 text-center text-red-500"
+                        hidden>
+                        </p>
+
                 <ul id="lista" class="my-4 px-2.5 md:pl-10 [&_li]:mb-[18px] [&_li]:flex [&_li]:list-none [&_li]:flex-wrap [&_li]:items-center [&_li]:gap-2.5 [&_li]:rounded-bl-[10px] [&_li]:border-b-2 [&_li]:border-white [&_li]:pb-2.5 [&_li]:text-center [&_li]:text-xl [&_li]:[overflow-wrap:anywhere] [&_li]:md:flex-nowrap [&_li_button]:min-h-11 [&_li_button]:text-sm [&_.eliminar]:w-auto [&_.eliminar]:shrink-0 [&_.eliminar]:whitespace-nowrap [&_.eliminar]:px-[15px] [&_.eliminar]:py-2.5 [&_.completar]:ml-auto [&_.completar]:w-auto [&_.completar]:shrink-0 [&_.completar]:whitespace-nowrap [&_.completar]:px-[15px] [&_.completar]:py-2.5"></ul>
                 <p id="msg_vacio" class="my-4">Todavia no tienes ninguna tarea</p>
             </div>
@@ -98,6 +109,6 @@
 
         </aside>
     </div>
-    <script src="main.js"></script>
+    <script type="module" src="main.js"></script>
 </body>
 </html>
