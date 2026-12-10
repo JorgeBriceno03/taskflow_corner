@@ -25,7 +25,7 @@ const crearTarea = async (req, res, next) => {
         });
     }
 
-    if (!["Alta", "Media", "Baja"].includes(tarea.prioridad)) {
+    if (!["alta", "media", "baja"].includes(tarea.prioridad)) {
 
         return res.status(400).json({
             mensaje: "La prioridad no es válida"
